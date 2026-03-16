@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Application Université</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#eef2f7;
+    margin:0;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#2c3e50;
+    padding:15px;
+    display:flex;
+    justify-content:center;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    color:#f1c40f;
+}
+
+/* CONTENU */
+
+.container{
+    width:500px;
+    margin:80px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+h1{
+    color:#333;
+}
+
+.button{
+    display:inline-block;
+    margin:10px;
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:5px;
+    color:white;
+}
+
+.cours{
+    background:#007bff;
+}
+
+.enseignant{
+    background:#17a2b8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<div class="navbar">
+
+<a href="/">Accueil</a>
+<a href="/cours/">Cours</a>
+<a href="/enseignant/">Enseignants</a>
+
+{% if user.is_authenticated %}
+<a href="{% url 'deconnexion' %}">Déconnexion</a>
+{% else %}
+<a href="{% url 'connexion' %}">Connexion</a>
+{% endif %}
+
+</div>
+
+<!-- CONTENU -->
+
+<div class="container">
+
+<h1>Bienvenue dans l'application université</h1>
+
+{% if user.is_authenticated %}
+
+<p>Bonjour <b>{{ user.username }}</b>, vous êtes connecté.</p>
+
+<a class="button cours" href="{% url 'liste_cours' %}">Voir les cours</a>
+<a class="button enseignant" href="/enseignant/">Voir les enseignants</a>
+
+{% else %}
+
+<p>Veuillez vous connecter pour accéder aux fonctionnalités.</p>
+
+<a class="button cours" href="{% url 'connexion' %}">Se connecter</a>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

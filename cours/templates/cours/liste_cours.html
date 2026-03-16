@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Liste des cours</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    width: 70%;
+    margin: 50px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align: center;
+    color: #333;
+}
+
+.user{
+    text-align: right;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.top-buttons{
+    margin-bottom: 20px;
+}
+
+.top-buttons a{
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-right: 10px;
+    color: white;
+}
+
+.add{
+    background: #28a745;
+}
+
+.logout{
+    background: #dc3545;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+li{
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.actions a{
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-left: 5px;
+    color: white;
+}
+
+.edit{
+    background: #007bff;
+}
+
+.delete{
+    background: #ff4d4d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Liste des cours</h1>
+
+<p class="user">Utilisateur connecté : {{ user.username }}</p>
+
+<div class="top-buttons">
+<a class="add" href="/ajouter/">Ajouter un cours</a>
+<a class="logout" href="{% url 'deconnexion' %}">Se déconnecter</a>
+</div>
+
+<ul>
+{% for c in cours %}
+<li>
+
+<b>{{c.titre}}</b> - {{c.enseignant}} - Crédit : {{c.credit}}
+
+<span class="actions">
+<a class="edit" href="{% url 'modifier_cours' c.id %}">Modifier</a>
+<a class="delete" href="{% url 'supprimer_cours' c.id %}">Supprimer</a>
+</span>
+
+</li>
+{% endfor %}
+</ul>
+
+</div>
+
+</body>
+</html>
